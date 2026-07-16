@@ -105,7 +105,7 @@ namespace Amazon.Runtime
             set
             {
                 if (value < TimeSpan.Zero)
-                    throw new ArgumentOutOfRangeException("value", "PreemptExpiryTime cannot be negative");
+                    throw new ArgumentOutOfRangeException(nameof(value), "PreemptExpiryTime cannot be negative");
                 _preemptExpiryTime = value;
             }
         }

@@ -338,12 +338,12 @@ namespace Amazon.Runtime
             where TResponse : AmazonWebServiceResponse
         {
             if (result == null)
-                throw new ArgumentNullException("result", "Parameter result cannot be null.");
+                throw new ArgumentNullException(nameof(result), "Parameter result cannot be null.");
 
             var asyncResult = result as RuntimeAsyncResult;
 
             if (asyncResult == null)
-                throw new ArgumentOutOfRangeException("result", "Parameter result is not of type RuntimeAsyncResult.");
+                throw new ArgumentOutOfRangeException(nameof(result), "Parameter result is not of type RuntimeAsyncResult.");
 
             using (asyncResult)
             {

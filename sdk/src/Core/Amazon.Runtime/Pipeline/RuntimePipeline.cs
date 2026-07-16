@@ -59,7 +59,7 @@ namespace Amazon.Runtime.Internal
         public RuntimePipeline(IPipelineHandler handler) 
         {
             if (handler == null)
-                throw new ArgumentNullException("handler");
+                throw new ArgumentNullException(nameof(handler));
 
             var logger =
                  Amazon.Runtime.Internal.Util.Logger.GetLogger(typeof(RuntimePipeline));
@@ -87,10 +87,10 @@ namespace Amazon.Runtime.Internal
         public RuntimePipeline(IList<IPipelineHandler> handlers, ILogger logger)
         {
             if (handlers == null || handlers.Count == 0)
-                throw new ArgumentNullException("handlers");
+                throw new ArgumentNullException(nameof(handlers));
 
             if (logger == null)
-                throw new ArgumentNullException("logger");
+                throw new ArgumentNullException(nameof(logger));
 
             _logger = logger;
             
@@ -108,10 +108,10 @@ namespace Amazon.Runtime.Internal
         public RuntimePipeline(IPipelineHandler handler, ILogger logger)
         {
             if (handler == null)
-                throw new ArgumentNullException("handler");
+                throw new ArgumentNullException(nameof(handler));
 
             if (logger == null)
-                throw new ArgumentNullException("logger");
+                throw new ArgumentNullException(nameof(logger));
 
             _handler = handler;
             _handler.Logger = logger;
@@ -177,7 +177,7 @@ namespace Amazon.Runtime.Internal
         public void AddHandler(IPipelineHandler handler)
         {
             if (handler == null)
-                throw new ArgumentNullException("handler");
+                throw new ArgumentNullException(nameof(handler));
 
             ThrowIfDisposed();
 
@@ -203,7 +203,7 @@ namespace Amazon.Runtime.Internal
             where T : IPipelineHandler
         {
             if (handler == null)
-                throw new ArgumentNullException("handler");
+                throw new ArgumentNullException(nameof(handler));
 
             ThrowIfDisposed();
 
@@ -232,7 +232,7 @@ namespace Amazon.Runtime.Internal
             where T : IPipelineHandler
         {
             if (handler == null)
-                throw new ArgumentNullException("handler");
+                throw new ArgumentNullException(nameof(handler));
 
             ThrowIfDisposed();
 
@@ -323,7 +323,7 @@ namespace Amazon.Runtime.Internal
             where T : IPipelineHandler
         {
             if (handler == null)
-                throw new ArgumentNullException("handler");
+                throw new ArgumentNullException(nameof(handler));
 
             ThrowIfDisposed();
 
