@@ -74,8 +74,7 @@ namespace Amazon.Runtime
 
         internal void FireBeforeRequestEvent(object sender, RequestEventArgs args)
         {
-            if (mBeforeRequestEvent != null)
-                mBeforeRequestEvent(sender, args);
+            mBeforeRequestEvent?.Invoke(sender, args);
         }
     }
 }

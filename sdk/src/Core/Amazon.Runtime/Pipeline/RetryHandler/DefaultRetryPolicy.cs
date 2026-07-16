@@ -28,17 +28,17 @@ namespace Amazon.Runtime.Internal
     public partial class DefaultRetryPolicy : RetryPolicy
     {
         // This parameter sets the cost of making a retry call on a request.The default value is set at 5.
-        private const int THROTTLE_RETRY_REQUEST_COST = 5;
+        private const int ThrottleRetryRequestCost = 5;
         //maximum capacity in a bucket set to 100.
-        private const int THROTTLED_RETRIES = 100;
+        private const int ThrottledRetries = 100;
         // For every successful request, lesser value capacity would be released. This
         // is done to ensure that the bucket has a strategy for filling up if an explosion of bad retry requests 
         // were to deplete the entire capacity.The default value is set at 1.
-        private const int THROTTLE_REQUEST_COST = 1;
+        private const int ThrottleRequestCost = 1;
         //The status code returned from a service request when an invalid endpoint is used.
         private const int INVALID_ENDPOINT_EXCEPTION_STATUSCODE = 421;        
         //Holds on to the singleton instance.
-        private static readonly CapacityManager _capacityManagerInstance = new CapacityManager(THROTTLED_RETRIES, THROTTLE_RETRY_REQUEST_COST, THROTTLE_REQUEST_COST);
+        private static readonly CapacityManager _capacityManagerInstance = new CapacityManager(ThrottledRetries, ThrottleRetryRequestCost, ThrottleRequestCost);
         private int _maxBackoffInMilliseconds = (int)TimeSpan.FromSeconds(30).TotalMilliseconds;
         //This parameter serves as the value to the CapacityManager.Container datastructure.
         //Its properties include the available capacity left for making a retry request and the maximum

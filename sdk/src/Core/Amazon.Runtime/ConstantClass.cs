@@ -151,7 +151,7 @@ namespace Amazon.Runtime
             }
 
             // If both are the same instance, return true.
-            if (System.Object.ReferenceEquals(this, obj))
+            if (ReferenceEquals(this, obj))
             {
                 return true;
             }
@@ -174,7 +174,7 @@ namespace Amazon.Runtime
 
         public virtual bool Equals(ConstantClass obj)
         {
-            if ((object)obj == null)
+            if (obj is null)
             {
                 // If obj is null, return false.
                 return false;
@@ -189,13 +189,13 @@ namespace Amazon.Runtime
 
         public static bool operator ==(ConstantClass a, ConstantClass b)
         {
-            if (System.Object.ReferenceEquals(a, b))
+            if (ReferenceEquals(a, b))
             {
                 // If both are null, or both are the same instance, return true.
                 return true;
             }
 
-            if ((object)a == null)
+            if (a is null)
             {
                 // If either is null, return false.
                 return false;
@@ -213,12 +213,12 @@ namespace Amazon.Runtime
 
         public static bool operator ==(ConstantClass a, string b)
         {
-            if ((object)a == null && b == null)
+            if (a is null && b == null)
             {
                 return true;
             }
 
-            if ((object)a == null)
+            if (a is null)
             {
                 // If either is null, return false.
                 return false;

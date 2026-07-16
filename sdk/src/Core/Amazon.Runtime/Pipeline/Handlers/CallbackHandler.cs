@@ -116,14 +116,12 @@ namespace Amazon.Runtime.Internal
 
         private void RaiseOnPreInvoke(IExecutionContext context)
         {
-            if (this.OnPreInvoke != null)
-                this.OnPreInvoke(context);
+            this.OnPreInvoke?.Invoke(context);
         }
 
         private void RaiseOnPostInvoke(IExecutionContext context)
         {
-            if (this.OnPostInvoke != null)
-                this.OnPostInvoke(context);
+            this.OnPostInvoke?.Invoke(context);
         }
     }
 }
