@@ -74,7 +74,7 @@ namespace Amazon.Runtime.Internal
             }
             catch (Exception exception)
             {
-                DisposeReponse(executionContext.ResponseContext);
+                DisposeResponse(executionContext.ResponseContext);
                 bool rethrowOriginalException = ProcessException(executionContext, exception);
                 if (rethrowOriginalException)
                 {
@@ -100,7 +100,7 @@ namespace Amazon.Runtime.Internal
             }
             catch (Exception exception)
             {
-                DisposeReponse(executionContext.ResponseContext);
+                DisposeResponse(executionContext.ResponseContext);
                 bool rethrowOriginalException = ProcessException(executionContext, exception);
                 if (rethrowOriginalException)
                 {
@@ -136,7 +136,7 @@ namespace Amazon.Runtime.Internal
             {
                 try
                 {
-                    DisposeReponse(executionContext.ResponseContext);
+                    DisposeResponse(executionContext.ResponseContext);
 
                     bool rethrow = ProcessException(
                         ExecutionContext.CreateFromAsyncContext(executionContext),
@@ -162,13 +162,9 @@ namespace Amazon.Runtime.Internal
         /// Disposes the response body.
         /// </summary>
         /// <param name="responseContext">The response context.</param>
-        private static void DisposeReponse(IResponseContext responseContext)
+        private static void DisposeResponse(IResponseContext responseContext)
         {
-            if (responseContext.HttpResponse != null &&
-                responseContext.HttpResponse.ResponseBody != null)
-            {
-                responseContext.HttpResponse.ResponseBody.Dispose();
-            }
+            responseContext.HttpResponse?.ResponseBody?.Dispose();
         }
 
         /// <summary>

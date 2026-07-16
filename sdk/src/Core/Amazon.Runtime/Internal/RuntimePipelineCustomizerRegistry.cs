@@ -36,7 +36,7 @@ namespace Amazon.Runtime.Internal
             {
                 // If the customizer is already registered then skip adding it again. This could happen if 2 separate libraries are added
                 // to a project and they both one to turn on a third party customizer
-                if (_customizers.FirstOrDefault(x => string.Equals(x.UniqueName, customizer.UniqueName)) != null)
+                if (_customizers.Any(x => string.Equals(x.UniqueName, customizer.UniqueName, StringComparison.Ordinal)))
                 {
                     _logger.InfoFormat("Skipping registration because runtime pipeline customizer {0} already registered", customizer.UniqueName);
                     return;

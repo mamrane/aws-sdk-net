@@ -43,10 +43,7 @@ namespace Amazon.Runtime.Internal
         /// <summary>
         /// The top-most handler in the pipeline.
         /// </summary>
-        public IPipelineHandler Handler
-        {
-            get { return _handler; }
-        }
+        public IPipelineHandler Handler => _handler;
 
         #endregion
 
