@@ -151,7 +151,11 @@ namespace Amazon.Runtime.Internal.Util
             while (!shouldStop)
             {
                 HandleInvoked();
-                resetEvent.WaitOne();
+                var re = resetEvent;
+                if (re != null)
+                    re.WaitOne();
+                else
+                    break;
             }
             HandleInvoked();
             IsRunning = false;

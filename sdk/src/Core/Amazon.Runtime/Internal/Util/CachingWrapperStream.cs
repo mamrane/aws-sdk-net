@@ -83,10 +83,16 @@ namespace Amazon.Runtime.Internal.Util
                 int remainingBytes = _cacheLimit - _cachedBytes;
                 int bytesToCache = Math.Min(numberOfBytesRead, remainingBytes);
 
-                for (int i = offset; i < offset + bytesToCache; i++)
-                {
-                    AllReadBytes.Add(buffer[i]);
-                }
+#if BCL35 || UNITY || PCL
+                var readBytes = new byte[bytesToCache];
+                Array.Copy(buffer, offset, readBytes, 0, bytesToCache);
+                AllReadBytes.AddRange(readBytes);
+#else
+                // ArraySegment<T> implements ICollection<T> on .NET 4.5+/NetStandard,
+                // allowing AddRange to pre-allocate capacity in one shot without
+                // allocating a separate byte array copy.
+                AllReadBytes.AddRange(new ArraySegment<byte>(buffer, offset, bytesToCache));
+#endif
                 _cachedBytes += bytesToCache;
             }
 

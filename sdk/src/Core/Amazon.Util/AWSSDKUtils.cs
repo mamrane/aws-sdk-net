@@ -807,6 +807,9 @@ namespace Amazon.Util
         {
             MemoryStream stream = new MemoryStream();
 #if BCL35 || UNITY
+            // The StreamWriter is intentionally not disposed here because the
+            // leaveOpen constructor overload does not exist on .NET 3.5/Unity.
+            // Disposing the writer would close the underlying MemoryStream.
             StreamWriter writer = new StreamWriter(stream);
             writer.Write(s);
             writer.Flush();
