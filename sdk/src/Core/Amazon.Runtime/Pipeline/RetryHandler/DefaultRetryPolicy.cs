@@ -179,7 +179,7 @@ namespace Amazon.Runtime.Internal
         
         /// <summary>
         /// Virtual method that gets called when a retry request is initiated. If retry throttling is
-        /// enabled, the value returned is true if the required capacity is retured, false otherwise. 
+        /// enabled, the value returned is true if the required capacity is returned, false otherwise. 
         /// If retry throttling is disabled, true is returned.
         /// </summary>
         /// <param name="executionContext">The execution context which contains both the
@@ -191,7 +191,7 @@ namespace Amazon.Runtime.Internal
 
         /// <summary>
         /// Virtual method that gets called when a retry request is initiated. If retry throttling is
-        /// enabled, the value returned is true if the required capacity is retured, false otherwise. 
+        /// enabled, the value returned is true if the required capacity is returned, false otherwise. 
         /// If retry throttling is disabled, true is returned.
         /// </summary>
         /// <param name="executionContext">The execution context which contains both the

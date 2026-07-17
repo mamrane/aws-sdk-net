@@ -191,9 +191,15 @@ namespace Amazon.Runtime.Internal
     {
         //maximum capacity in a bucket.
         private readonly int _maxCapacity;
-        //available capacity in a bucket for a given ServiceURL.
+
+        /// <summary>
+        /// Gets or sets the available capacity in a bucket for a given ServiceURL.
+        /// </summary>
         public int AvailableCapacity { get; set; }
-        //maximum capacity in a bucket.
+
+        /// <summary>
+        /// Gets the maximum capacity in a bucket.
+        /// </summary>
         public int MaxCapacity
         {
             get
@@ -202,6 +208,10 @@ namespace Amazon.Runtime.Internal
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RetryCapacity"/> class with the specified maximum capacity.
+        /// </summary>
+        /// <param name="maxCapacity">The maximum retry capacity for a given ServiceURL.</param>
         public RetryCapacity(int maxCapacity)
         {
             _maxCapacity = maxCapacity;
