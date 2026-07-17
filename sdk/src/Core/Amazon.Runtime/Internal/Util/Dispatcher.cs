@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright 2010-2013 Amazon.com, Inc. or its affiliates. All Rights Reserved.
  * 
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -70,7 +70,7 @@ namespace Amazon.Runtime.Internal.Util
 
         ~BackgroundDispatcher()
         {
-            Stop();
+            shouldStop = true;
             this.Dispose(false);
         }
 
@@ -127,13 +127,17 @@ namespace Amazon.Runtime.Internal.Util
                 }
             }
 
-            resetEvent.Set();
+            var re = resetEvent;
+            if (re != null)
+                re.Set();
         }
 
         public void Stop()
         {
             shouldStop = true;
-            resetEvent.Set();
+            var re = resetEvent;
+            if (re != null)
+                re.Set();
         }
 
         #endregion
@@ -175,7 +179,7 @@ namespace Amazon.Runtime.Internal.Util
                 {
                     action(data);
                 }
-                catch { }
+                catch (Exception) { /* Exceptions are intentionally swallowed to prevent background thread crashes */ }
             }
         }
 

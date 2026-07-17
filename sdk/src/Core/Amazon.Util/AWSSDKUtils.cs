@@ -776,9 +776,17 @@ namespace Amazon.Util
         public static MemoryStream GenerateMemoryStreamFromString(string s)
         {
             MemoryStream stream = new MemoryStream();
+#if BCL35 || UNITY
             StreamWriter writer = new StreamWriter(stream);
             writer.Write(s);
             writer.Flush();
+#else
+            using (StreamWriter writer = new StreamWriter(stream, Encoding.UTF8, DefaultBufferSize, true))
+            {
+                writer.Write(s);
+                writer.Flush();
+            }
+#endif
             stream.Position = 0;
             return stream;
         }

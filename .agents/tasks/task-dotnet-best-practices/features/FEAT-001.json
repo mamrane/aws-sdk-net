@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-001",
+  "type": "refactor",
+  "description": "Fix .NET naming conventions, IDisposable pattern issues, resource management, and null safety in Core library files",
+  "status": "in_progress",
+  "steps": [
+    "Fix CapacityManager.cs (sdk/src/Core/Amazon.Runtime/CapacityManager.cs): (a) Rename UPPER_CASE private readonly fields to proper camelCase with underscore prefix (_throttleRetryRequestCost, _throttledRetries, _throttleRequestCost) per .NET naming conventions, (b) Add space after colon in class declaration 'CapacityManager : IDisposable', (c) Move field declarations above methods (before the Dispose method), (d) Fix the static mutable Dictionary - it should be an instance field since CapacityManager is IDisposable and the dictionary is keyed per-instance through _rwlock, (e) Add XML documentation to RetryCapacity class properties",
+    "Fix CorrectClockSkew.cs (sdk/src/Core/Amazon.Runtime/CorrectClockSkew.cs): (a) Wrap all ReaderWriterLockSlim Enter/Exit calls in proper try/finally blocks - the GlobalClockCorrection getter/setter currently has braces but no try/finally which means if an exception is thrown inside the lock body, the lock is never released, (b) Change the static fields to use 'readonly' where appropriate (the lock instances)",
+    "Fix resource leak in AWSSDKUtils.GenerateMemoryStreamFromString (sdk/src/Core/Amazon.Util/AWSSDKUtils.cs): The StreamWriter is never disposed. While disposing it would close the stream, the current pattern leaks the StreamWriter. Refactor to properly handle the StreamWriter lifecycle by using the StreamWriter constructor overload that leaves the stream open (leaveOpen: true) so the writer can be disposed without closing the stream. Also add ArgumentNullException guard to CopyStream's bufferSize parameter message.",
+    "Fix BackgroundDispatcher (sdk/src/Core/Amazon.Runtime/Internal/Util/Dispatcher.cs): (a) Replace empty catch block 'catch { }' in HandleInvoked with catching Exception and logging or at minimum adding a comment explaining why exceptions are swallowed, (b) The finalizer calls Stop() but doesn't call Dispose(false) - fix the destructor to not call Stop() since it could access managed resources during finalization - instead just set shouldStop, (c) Add null check before setting resetEvent in Dispatch and Stop methods since Dispose nulls it out",
+    "Fix PaginatedResource enumerator (sdk/src/Core/Amazon.Util/PaginatedResource.cs): (a) Add null guard for the fetcher parameter in PaginatedResource constructor, (b) In Current property, catch ArgumentOutOfRangeException instead of IndexOutOfRangeException (List<T> throws ArgumentOutOfRangeException), (c) Remove unused 'using System.Reflection' import",
+    "Fix CachingWrapperStream (sdk/src/Core/Amazon.Runtime/Internal/Util/CachingWrapperStream.cs): Replace the inefficient pattern of creating a new byte array on each Read call and then using AddRange. Instead, use a more direct approach with a loop or Array.Copy into the existing list's backing structure. Use buffer directly with AddRange on an ArraySegment or a Span-based approach compatible with the target frameworks."
+  ],
+  "acceptance_criteria": [
+    "All UPPER_CASE private fields in CapacityManager are renamed to _camelCase convention",
+    "ReaderWriterLockSlim usage in CorrectClockSkew uses proper try/finally blocks",
+    "GenerateMemoryStreamFromString in AWSSDKUtils properly manages StreamWriter lifecycle",
+    "BackgroundDispatcher has no empty catch blocks and handles the disposed state safely",
+    "PaginatedResource has proper null guards and correct exception type in catch",
+    "CachingWrapperStream Read method avoids unnecessary byte array allocation",
+    "No changes break the multi-platform conditional compilation (#if BCL, NETSTANDARD, PCL, UNITY, BCL35)",
+    "All changes maintain binary compatibility (no public API signature changes)"
+  ],
+  "verification": [
+    "Manually review that all modified files have valid C# syntax",
+    "Verify that no public API signatures were changed (method names, parameter types, return types remain the same)",
+    "Verify conditional compilation directives are preserved"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

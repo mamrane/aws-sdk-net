@@ -83,9 +83,10 @@ namespace Amazon.Runtime.Internal.Util
                 int remainingBytes = _cacheLimit - _cachedBytes;
                 int bytesToCache = Math.Min(numberOfBytesRead, remainingBytes);
 
-                var readBytes = new byte[bytesToCache];
-                System.Array.Copy(buffer, offset, readBytes, 0, bytesToCache);
-                AllReadBytes.AddRange(readBytes);
+                for (int i = offset; i < offset + bytesToCache; i++)
+                {
+                    AllReadBytes.Add(buffer[i]);
+                }
                 _cachedBytes += bytesToCache;
             }
 
