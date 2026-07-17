@@ -28,7 +28,9 @@ namespace Amazon.Runtime.Internal
         private bool _disposed;
         //Dictionary that keeps track of the available capacity by ServiceURLs
         private static Dictionary<string, RetryCapacity> _serviceUrlToCapacityMap = new Dictionary<string, RetryCapacity>();
-        //Read write slim lock for performing said operations on CapacityManager._serviceUrlToCapacityMap.
+        // TODO: _rwlock should be static to match the dictionary it protects. Currently each
+        // CapacityManager instance has its own lock, but they all share the static dictionary.
+        // This is a pre-existing design issue retained for backward compatibility.
         private ReaderWriterLockSlim _rwlock = new ReaderWriterLockSlim();
         // This parameter sets the cost of making a retry call on a request.The default value is set at 5.
         private readonly int _throttleRetryRequestCost;
