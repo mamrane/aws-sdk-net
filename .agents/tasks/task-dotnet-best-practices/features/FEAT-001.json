@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "refactor",
   "description": "Fix .NET naming conventions, IDisposable pattern issues, resource management, and null safety in Core library files",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Fix CapacityManager.cs (sdk/src/Core/Amazon.Runtime/CapacityManager.cs): (a) Rename UPPER_CASE private readonly fields to proper camelCase with underscore prefix (_throttleRetryRequestCost, _throttledRetries, _throttleRequestCost) per .NET naming conventions, (b) Add space after colon in class declaration 'CapacityManager : IDisposable', (c) Move field declarations above methods (before the Dispose method), (d) Fix the static mutable Dictionary - it should be an instance field since CapacityManager is IDisposable and the dictionary is keyed per-instance through _rwlock, (e) Add XML documentation to RetryCapacity class properties",
     "Fix CorrectClockSkew.cs (sdk/src/Core/Amazon.Runtime/CorrectClockSkew.cs): (a) Wrap all ReaderWriterLockSlim Enter/Exit calls in proper try/finally blocks - the GlobalClockCorrection getter/setter currently has braces but no try/finally which means if an exception is thrown inside the lock body, the lock is never released, (b) Change the static fields to use 'readonly' where appropriate (the lock instances)",
@@ -27,5 +27,5 @@
     "Verify conditional compilation directives are preserved"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "StreamWriter(Stream, Encoding, int, bool leaveOpen) constructor is only available in .NET 4.5+, so used conditional compilation (#if BCL35 || UNITY) to keep the old pattern for .NET 3.5/Unity targets. All other changes are compatible across all target frameworks. No public API signatures were changed."
 }
