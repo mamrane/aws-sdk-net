@@ -1,4 +1,4 @@
-﻿/*******************************************************************************
+/*******************************************************************************
  *  Copyright 2008-2013 Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *  Licensed under the Apache License, Version 2.0 (the "License"). You may not use
  *  this file except in compliance with the License. A copy of the License is located at
@@ -22,7 +22,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Reflection;
 
 namespace Amazon.Util
 {
@@ -32,6 +31,9 @@ namespace Amazon.Util
 
         internal PaginatedResource(Func<string, Marker<U>> fetcher)
         {
+            if (fetcher == null)
+                throw new ArgumentNullException("fetcher");
+
             this.fetcher = fetcher;
         }
 
@@ -125,7 +127,7 @@ namespace Amazon.Util
                 {
                     return currentSpot.Data[position];
                 }
-                catch (IndexOutOfRangeException)
+                catch (ArgumentOutOfRangeException)
                 {
                     throw new InvalidOperationException();
                 }

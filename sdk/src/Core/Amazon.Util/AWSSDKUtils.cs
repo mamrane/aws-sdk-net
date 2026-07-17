@@ -603,11 +603,21 @@ namespace Amazon.Util
             return new DateTime(seconds * 10000000L + EPOCH_START.Ticks, DateTimeKind.Utc).ToLocalTime();
         }
 
+        /// <summary>
+        /// Converts a <see cref="DateTime"/> value to Unix epoch seconds as an integer.
+        /// </summary>
+        /// <param name="dateTime">The DateTime value to convert.</param>
+        /// <returns>The number of seconds since January 1, 1970 UTC.</returns>
         public static int ConvertToUnixEpochSeconds(DateTime dateTime)
         {
             return Convert.ToInt32(GetTimeSpanInTicks(dateTime).TotalSeconds);
         }
 
+        /// <summary>
+        /// Converts a <see cref="DateTime"/> value to Unix epoch seconds as a string.
+        /// </summary>
+        /// <param name="dateTime">The DateTime value to convert.</param>
+        /// <returns>A string representation of the number of seconds since January 1, 1970 UTC.</returns>
         public static string ConvertToUnixEpochSecondsString(DateTime dateTime)
         {
             return Convert.ToInt64(GetTimeSpanInTicks(dateTime).TotalSeconds).ToString(CultureInfo.InvariantCulture);
@@ -619,21 +629,41 @@ namespace Amazon.Util
             return ConvertToUnixEpochSecondsDouble(dateTime);
         }
 
+        /// <summary>
+        /// Converts a <see cref="DateTime"/> value to Unix epoch seconds as a double.
+        /// </summary>
+        /// <param name="dateTime">The DateTime value to convert.</param>
+        /// <returns>The number of seconds since January 1, 1970 UTC as a double-precision floating point value.</returns>
         public static double ConvertToUnixEpochSecondsDouble(DateTime dateTime)
         {
             return Math.Round(GetTimeSpanInTicks(dateTime).TotalMilliseconds, 0) / 1000.0;
         }
 
+        /// <summary>
+        /// Gets the time span between the Unix epoch and the specified <see cref="DateTime"/> value.
+        /// </summary>
+        /// <param name="dateTime">The DateTime value to calculate the time span for.</param>
+        /// <returns>A <see cref="TimeSpan"/> representing the time between the Unix epoch and the specified date.</returns>
         public static TimeSpan GetTimeSpanInTicks(DateTime dateTime)
         {
             return new TimeSpan(dateTime.ToUniversalTime().Ticks - EPOCH_START.Ticks);
         }
 
+        /// <summary>
+        /// Converts a <see cref="DateTime"/> value to milliseconds since the Unix epoch.
+        /// </summary>
+        /// <param name="dateTime">The DateTime value to convert.</param>
+        /// <returns>The number of milliseconds since January 1, 1970 UTC.</returns>
         public static long ConvertDateTimetoMilliseconds(DateTime dateTime)
         {
             return ConvertTimeSpanToMilliseconds(GetTimeSpanInTicks(dateTime));
         }
 
+        /// <summary>
+        /// Converts a <see cref="TimeSpan"/> value to milliseconds.
+        /// </summary>
+        /// <param name="timeSpan">The TimeSpan value to convert.</param>
+        /// <returns>The total number of milliseconds in the time span.</returns>
         public static long ConvertTimeSpanToMilliseconds(TimeSpan timeSpan)
         {
             return timeSpan.Ticks / TimeSpan.TicksPerMillisecond;
@@ -776,9 +806,20 @@ namespace Amazon.Util
         public static MemoryStream GenerateMemoryStreamFromString(string s)
         {
             MemoryStream stream = new MemoryStream();
+#if BCL35 || UNITY
+            // The StreamWriter is intentionally not disposed here because the
+            // leaveOpen constructor overload does not exist on .NET 3.5/Unity.
+            // Disposing the writer would close the underlying MemoryStream.
             StreamWriter writer = new StreamWriter(stream);
             writer.Write(s);
             writer.Flush();
+#else
+            using (StreamWriter writer = new StreamWriter(stream, Encoding.UTF8, DefaultBufferSize, true))
+            {
+                writer.Write(s);
+                writer.Flush();
+            }
+#endif
             stream.Position = 0;
             return stream;
         }
@@ -1195,6 +1236,9 @@ namespace Amazon.Util
         #endregion
     }
 
+    /// <summary>
+    /// Implements a jittered exponential backoff delay strategy for retry operations.
+    /// </summary>
     public class JitteredDelay
     {
         private TimeSpan _maxDelay;
@@ -1203,11 +1247,22 @@ namespace Amazon.Util
         private Random _rand = null;
         private int _count = 0;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="JitteredDelay"/> class with the specified base increment and variance, using a default maximum delay of 30 seconds.
+        /// </summary>
+        /// <param name="baseIncrement">The base time increment used for exponential backoff calculations.</param>
+        /// <param name="variance">The maximum random variance added to each delay to provide jitter.</param>
         public JitteredDelay(TimeSpan baseIncrement, TimeSpan variance)
             : this(baseIncrement, variance, new TimeSpan(0, 0, 30))
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="JitteredDelay"/> class with the specified base increment, variance, and maximum delay.
+        /// </summary>
+        /// <param name="baseIncrement">The base time increment used for exponential backoff calculations.</param>
+        /// <param name="variance">The maximum random variance added to each delay to provide jitter.</param>
+        /// <param name="maxDelay">The maximum delay that can be returned.</param>
         public JitteredDelay(TimeSpan baseIncrement, TimeSpan variance, TimeSpan maxDelay)
         {
             _baseIncrement = baseIncrement;
@@ -1216,12 +1271,21 @@ namespace Amazon.Util
             _rand = new System.Random();
         }
 
+        /// <summary>
+        /// Calculates the retry delay for the specified attempt count using exponential backoff with jitter.
+        /// </summary>
+        /// <param name="attemptCount">The number of retry attempts made so far.</param>
+        /// <returns>A <see cref="TimeSpan"/> representing the calculated delay with jitter applied.</returns>
         public TimeSpan GetRetryDelay(int attemptCount)
         {
             long ticks = (_baseIncrement.Ticks * (long)Math.Pow(2, attemptCount) + (long)(_rand.NextDouble() * _variance.Ticks));
             return new TimeSpan(ticks);
         }
 
+        /// <summary>
+        /// Returns the next delay in the jittered backoff sequence, incrementing the internal attempt counter.
+        /// </summary>
+        /// <returns>A <see cref="TimeSpan"/> representing the next delay, capped at the maximum delay.</returns>
         public TimeSpan Next()
         {
             long nextTick = GetRetryDelay(_count + 1).Ticks;
@@ -1236,6 +1300,9 @@ namespace Amazon.Util
             return new TimeSpan(nextTick);
         }
 
+        /// <summary>
+        /// Resets the internal attempt counter to zero, restarting the delay sequence.
+        /// </summary>
         public void Reset()
         {
             _count = 0;

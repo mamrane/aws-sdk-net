@@ -423,12 +423,12 @@ namespace Amazon.Runtime
         }
 
         /// <summary>
-        /// Enable or disable the Retry Throttling feature by setting the ThrottleRetries flag to True/False resepctively.
-        /// Retry Throttling is a feature that intelligently throttles retry attempts when a large precentage of requests 
+        /// Enable or disable the Retry Throttling feature by setting the ThrottleRetries flag to True/False respectively.
+        /// Retry Throttling is a feature that intelligently throttles retry attempts when a large percentage of requests 
         /// are failing and retries are unsuccessful as well. In such situations the allotted retry capacity for the service URL
         /// will be drained until requests start to succeed again. Once the requisite capacity is available, retries would 
         /// be permitted again. When retries are throttled, the service enters a fail-fast behaviour as the traditional retry attempt
-        /// for the request would be circumvented. Hence, errors will resurface quickly. This will result in a greated number of exceptions
+        /// for the request would be circumvented. Hence, errors will resurface quickly. This will result in a greater number of exceptions
         /// but prevents requests being tied up in unsuccessful retry attempts.
         /// Note: Retry Throttling is enabled by default. Set the ThrottleRetries flag to false to switch off this feature.
         /// </summary>
