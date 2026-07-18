@@ -181,11 +181,24 @@ namespace Amazon.Runtime.Internal.Util
     /// Does not implement the error checking and synchronization that
     /// would be necessary for it to stand alone.
     /// </summary>
+    /// <typeparam name="TKey">The type of the keys in the list.</typeparam>
+    /// <typeparam name="TValue">The type of the values in the list.</typeparam>
     public class LruList<TKey, TValue>
     {
+        /// <summary>
+        /// Gets the most recently used item in the list.
+        /// </summary>
         public LruListItem<TKey, TValue> Head { get; private set; }
+
+        /// <summary>
+        /// Gets the least recently used item in the list.
+        /// </summary>
         public LruListItem<TKey, TValue> Tail { get; private set; }
 
+        /// <summary>
+        /// Adds an item to the head of the list, marking it as most recently used.
+        /// </summary>
+        /// <param name="item">The item to add.</param>
         public void Add(LruListItem<TKey, TValue> item)
         {
             if (Head == null)
@@ -204,6 +217,10 @@ namespace Amazon.Runtime.Internal.Util
             }
         }
 
+        /// <summary>
+        /// Removes the specified item from the list.
+        /// </summary>
+        /// <param name="item">The item to remove.</param>
         public void Remove(LruListItem<TKey, TValue> item)
         {
             if (Head == item || Tail == item)
@@ -236,12 +253,20 @@ namespace Amazon.Runtime.Internal.Util
             item.Next = null;
         }
 
+        /// <summary>
+        /// Moves the specified item to the head of the list, marking it as most recently used.
+        /// </summary>
+        /// <param name="item">The item to move to the head.</param>
         public void Touch(LruListItem<TKey, TValue> item)
         {
             Remove(item);
             Add(item);
         }
 
+        /// <summary>
+        /// Removes the least recently used item (the tail) from the list and returns its key.
+        /// </summary>
+        /// <returns>The key of the evicted item, or the default value if the list is empty.</returns>
         public TKey EvictOldest()
         {
             TKey key = default(TKey);
@@ -253,6 +278,9 @@ namespace Amazon.Runtime.Internal.Util
             return key;
         }
 
+        /// <summary>
+        /// Removes all items from the list.
+        /// </summary>
         internal void Clear()
         {
             Head = null;
@@ -264,13 +292,35 @@ namespace Amazon.Runtime.Internal.Util
     /// Item to be stored in the LruList
     /// linked list structure.
     /// </summary>
+    /// <typeparam name="TKey">The type of the key.</typeparam>
+    /// <typeparam name="TValue">The type of the value.</typeparam>
     public class LruListItem<TKey, TValue>
     {
+        /// <summary>
+        /// Gets or sets the value stored in this item.
+        /// </summary>
         public TValue Value { get; set; }
+
+        /// <summary>
+        /// Gets the key associated with this item.
+        /// </summary>
         public TKey Key { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the next item in the linked list.
+        /// </summary>
         public LruListItem<TKey, TValue> Next { get; set; }
+
+        /// <summary>
+        /// Gets or sets the previous item in the linked list.
+        /// </summary>
         public LruListItem<TKey, TValue> Previous { get; set; }
 
+        /// <summary>
+        /// Constructs a new <see cref="LruListItem{TKey, TValue}"/> with the specified key and value.
+        /// </summary>
+        /// <param name="key">The key for this item.</param>
+        /// <param name="value">The value for this item.</param>
         public LruListItem(TKey key, TValue value)
         {
             Key = key;
