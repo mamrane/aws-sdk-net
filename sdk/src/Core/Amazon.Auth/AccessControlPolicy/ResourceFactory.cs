@@ -34,7 +34,7 @@ namespace Amazon.Auth.AccessControlPolicy
         {
             if (bucketName == null)
             {
-                throw new ArgumentNullException("bucketName");
+                throw new ArgumentNullException(nameof(bucketName));
             }
  
             return new Resource("arn:aws:s3:::" + bucketName);
@@ -55,11 +55,11 @@ namespace Amazon.Auth.AccessControlPolicy
         {
             if (bucketName == null)
             {
-                throw new ArgumentNullException("bucketName");
+                throw new ArgumentNullException(nameof(bucketName));
             }
             if (keyPattern == null)
             {
-                throw new ArgumentNullException("keyPattern");
+                throw new ArgumentNullException(nameof(keyPattern));
             }
 
             return new Resource(string.Format(CultureInfo.InvariantCulture, "arn:aws:s3:::{0}/{1}", bucketName, keyPattern));
@@ -81,7 +81,7 @@ namespace Amazon.Auth.AccessControlPolicy
         {
             if (accountId == null)
             {
-                throw new ArgumentNullException("accountId");
+                throw new ArgumentNullException(nameof(accountId));
             }
 
             return accountId.Trim().Replace("-", "");

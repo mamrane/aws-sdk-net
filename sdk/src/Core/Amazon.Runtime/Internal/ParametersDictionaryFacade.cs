@@ -42,7 +42,7 @@ namespace Amazon.Runtime.Internal
         public ParametersDictionaryFacade(ParameterCollection collection)
         {
             if (collection == null)
-                throw new ArgumentNullException("collection");
+                throw new ArgumentNullException(nameof(collection));
 
             _parameterCollection = collection;
         }
@@ -51,7 +51,7 @@ namespace Amazon.Runtime.Internal
         private static string ParameterValueToString(ParameterValue pv)
         {
             if (pv == null)
-                throw new ArgumentNullException("pv");
+                throw new ArgumentNullException(nameof(pv));
 
             var spv = pv as StringParameterValue;
             var slpv = pv as StringListParameterValue;
@@ -70,7 +70,7 @@ namespace Amazon.Runtime.Internal
         private static void UpdateParameterValue(ParameterValue pv, string newValue)
         {
             if (pv == null)
-                throw new ArgumentNullException("pv");
+                throw new ArgumentNullException(nameof(pv));
 
             var spv = pv as StringParameterValue;
             var slpv = pv as StringListParameterValue;
@@ -205,15 +205,15 @@ namespace Amazon.Runtime.Internal
         public void CopyTo(KeyValuePair<string, string>[] array, int arrayIndex)
         {
             if (array == null)
-                throw new ArgumentNullException("array");
+                throw new ArgumentNullException(nameof(array));
 
             if (arrayIndex < 0 || arrayIndex > array.Length)
             {
-                throw new ArgumentOutOfRangeException("arrayIndex");
+                throw new ArgumentOutOfRangeException(nameof(arrayIndex));
             }
             if (array.Length - arrayIndex < _parameterCollection.Count)
             {
-                throw new ArgumentOutOfRangeException("arrayIndex", "Not enough space in target array");
+                throw new ArgumentOutOfRangeException(nameof(arrayIndex), "Not enough space in target array");
             }
             
             foreach(var kvp in this)

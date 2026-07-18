@@ -137,7 +137,7 @@ namespace Amazon.Util.Internal
                             RenameObject(oldDisplayName, newDisplayName, false);
                         }
                         else
-                            throw new ArgumentException("Cannot rename object. The destination object '" + newDisplayName + "' already exists.");
+                            throw new ArgumentException($"Cannot rename object. The destination object '{newDisplayName}' already exists.");
                     }
                 }
                 else
@@ -147,7 +147,7 @@ namespace Amazon.Util.Internal
                 }
             }
             else
-                throw new ArgumentException("Cannot rename object. The source object '" + oldDisplayName + "' does not exist.");
+                throw new ArgumentException($"Cannot rename object. The source object '{oldDisplayName}' does not exist.");
 
         }
 
@@ -178,7 +178,7 @@ namespace Amazon.Util.Internal
                             CopyObject(fromDisplayName, toDisplayName, force);
                         }
                         else
-                            throw new ArgumentException("Cannot copy object. The destination object '" + toDisplayName + "' already exists.");
+                            throw new ArgumentException($"Cannot copy object. The destination object '{toDisplayName}' already exists.");
                     }
                 }
                 else
@@ -188,7 +188,7 @@ namespace Amazon.Util.Internal
                 }
             }
             else
-                throw new ArgumentException("Cannot copy object. The source object '" + fromDisplayName + "' does not exist.");
+                throw new ArgumentException($"Cannot copy object. The source object '{fromDisplayName}' does not exist.");
         }
 
         /// <summary>

@@ -42,7 +42,7 @@ namespace Amazon.Runtime.Internal.Util
         public WrapperStream(Stream baseStream)
         {
             if (baseStream == null)
-                throw new ArgumentNullException("baseStream");
+                throw new ArgumentNullException(nameof(baseStream));
 
             BaseStream = baseStream;
         }
