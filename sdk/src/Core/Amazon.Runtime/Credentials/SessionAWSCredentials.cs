@@ -33,12 +33,9 @@ namespace Amazon.Runtime
         /// <param name="token"></param>
         public SessionAWSCredentials(string awsAccessKeyId, string awsSecretAccessKey, string token)
         {
-            if (awsAccessKeyId == null) throw new ArgumentNullException(nameof(awsAccessKeyId));
-            if (awsAccessKeyId.Length == 0) throw new ArgumentException("Value cannot be empty.", nameof(awsAccessKeyId));
-            if (awsSecretAccessKey == null) throw new ArgumentNullException(nameof(awsSecretAccessKey));
-            if (awsSecretAccessKey.Length == 0) throw new ArgumentException("Value cannot be empty.", nameof(awsSecretAccessKey));
-            if (token == null) throw new ArgumentNullException(nameof(token));
-            if (token.Length == 0) throw new ArgumentException("Value cannot be empty.", nameof(token));
+            if (string.IsNullOrEmpty(awsAccessKeyId)) throw new ArgumentNullException(nameof(awsAccessKeyId));
+            if (string.IsNullOrEmpty(awsSecretAccessKey)) throw new ArgumentNullException(nameof(awsSecretAccessKey));
+            if (string.IsNullOrEmpty(token)) throw new ArgumentNullException(nameof(token));
 
             _lastCredentials = new ImmutableCredentials(awsAccessKeyId, awsSecretAccessKey, token);
         }
