@@ -159,8 +159,7 @@ namespace Amazon.Runtime.CredentialManagement.Internal
                 }
 
                 if (reservedKeys.Count > 0)
-                    throw new ArgumentException("The profile properties cannot contain reserved names as keys: " +
-                        string.Join(" or ", reservedKeys.ToArray()));
+                    throw new ArgumentException($"The profile properties cannot contain reserved names as keys: {string.Join(" or ", reservedKeys.ToArray())}");
             }
         }
 
@@ -178,8 +177,7 @@ namespace Amazon.Runtime.CredentialManagement.Internal
                 {
                     if (_mappedNames.Contains(key, StringComparer.OrdinalIgnoreCase))
                     {
-                        throw new ArgumentException("The profile properties dictionary cannot contain a key named " + key +
-                            " because it is in the name mapping dictionary.");
+                        throw new ArgumentException($"The profile properties dictionary cannot contain a key named {key} because it is in the name mapping dictionary.");
                     }
                 }
             }

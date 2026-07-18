@@ -114,15 +114,14 @@ namespace Amazon.Runtime.Internal.Util
                             RenameSection(oldSectionName, newSectionName, false);
                         }
                         else
-                            throw new ArgumentException("Cannot rename section. The destination section " + newSectionName +
-                                " already exists." + GetLineMessage(lineNumber));
+                            throw new ArgumentException($"Cannot rename section. The destination section {newSectionName} already exists.{GetLineMessage(lineNumber)}");
                     }
                 }
                 else
                     Lines[sectionLineNumber] = sectionNamePrefix + newSectionName + sectionNameSuffix;
             }
             else
-                throw new ArgumentException("Cannot rename section. The source section " + oldSectionName + " does not exist.");
+                throw new ArgumentException($"Cannot rename section. The source section {oldSectionName} does not exist.");
         }
         /// <summary>
         /// Copy the section fromSectionName to toSectionName
@@ -162,8 +161,7 @@ namespace Amazon.Runtime.Internal.Util
                             CopySection(fromSectionName, toSectionName, replaceProperties, false);
                         }
                         else
-                            throw new ArgumentException("Cannot copy section. The destination section " + toSectionName +
-                                " already exists." + GetLineMessage(lineNumber));
+                            throw new ArgumentException($"Cannot copy section. The destination section {toSectionName} already exists.{GetLineMessage(lineNumber)}");
                     }
                 }
                 else
@@ -200,7 +198,7 @@ namespace Amazon.Runtime.Internal.Util
                 }
             }
             else
-                throw new ArgumentException("Cannot copy section. The source section " + fromSectionName + " does not exist.");
+                throw new ArgumentException($"Cannot copy section. The source section {fromSectionName} does not exist.");
         }
 
         /// <summary>
