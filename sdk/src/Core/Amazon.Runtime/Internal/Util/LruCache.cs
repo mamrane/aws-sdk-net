@@ -30,8 +30,8 @@ namespace Amazon.Runtime.Internal.Util
         where TValue : class
     {
         private readonly object cacheLock = new object();
-        private Dictionary<TKey, LruListItem<TKey, TValue>> cache;
-        private LruList<TKey, TValue> lruList;
+        private readonly Dictionary<TKey, LruListItem<TKey, TValue>> cache;
+        private readonly LruList<TKey, TValue> lruList;
 
         /// <summary>
         /// the maximum number of entries this LruCache will hold

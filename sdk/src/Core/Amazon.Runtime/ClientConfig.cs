@@ -194,7 +194,7 @@ namespace Amazon.Runtime
         internal static string GetUrl(RegionEndpoint regionEndpoint, string regionEndpointServiceName, bool useHttp, bool useDualStack)
         {
             var endpoint = regionEndpoint.GetEndpointForService(regionEndpointServiceName, useDualStack);
-            string url = new Uri(string.Format(CultureInfo.InvariantCulture, "{0}{1}", useHttp ? "http://" : "https://", endpoint.Hostname)).AbsoluteUri;         
+            string url = new Uri($"{(useHttp ? "http://" : "https://")}{endpoint.Hostname}").AbsoluteUri;         
             return url;
         }
 
@@ -562,12 +562,12 @@ namespace Amazon.Runtime
         {
             if (!timeout.HasValue)
             {
-                throw new ArgumentNullException("timeout");
+                throw new ArgumentNullException(nameof(timeout));
             }
 
             if (timeout != InfiniteTimeout && (timeout <= TimeSpan.Zero || timeout > MaxTimeout))
             {
-                throw new ArgumentOutOfRangeException("timeout");
+                throw new ArgumentOutOfRangeException(nameof(timeout));
             }
         }
 

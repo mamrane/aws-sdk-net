@@ -60,8 +60,8 @@ namespace Amazon.Runtime
         /// <param name="token">Optional. Can be set to null or empty for non-session credentials.</param>
         public ImmutableCredentials(string awsAccessKeyId, string awsSecretAccessKey, string token)
         {
-            if (string.IsNullOrEmpty(awsAccessKeyId)) throw new ArgumentNullException("awsAccessKeyId");
-            if (string.IsNullOrEmpty(awsSecretAccessKey)) throw new ArgumentNullException("awsSecretAccessKey");
+            if (string.IsNullOrEmpty(awsAccessKeyId)) throw new ArgumentNullException(nameof(awsAccessKeyId));
+            if (string.IsNullOrEmpty(awsSecretAccessKey)) throw new ArgumentNullException(nameof(awsSecretAccessKey));
 
             AccessKey = awsAccessKeyId;
             SecretKey = awsSecretAccessKey;
