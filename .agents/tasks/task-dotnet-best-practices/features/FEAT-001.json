@@ -1,0 +1,21 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Verify the existing project builds and tests pass before making any changes, establishing a known-good baseline.",
+  "status": "completed",
+  "steps": [
+    "Run `dotnet restore sdk/src/Core/AWSSDK.Core.NetStandard.csproj` to ensure all packages are available",
+    "Run `dotnet build sdk/src/Core/AWSSDK.Core.NetStandard.csproj` and confirm 0 errors (warnings are acceptable)",
+    "Run `dotnet test sdk/test/NetStandard/UnitTests/UnitTests.NetStandard.csproj` and confirm all tests pass"
+  ],
+  "acceptance_criteria": [
+    "Build succeeds with 0 errors",
+    "All existing unit tests pass"
+  ],
+  "verification": [
+    "dotnet build sdk/src/Core/AWSSDK.Core.NetStandard.csproj exits with code 0",
+    "dotnet test sdk/test/NetStandard/UnitTests/UnitTests.NetStandard.csproj exits with code 0"
+  ],
+  "blocked_reason": null,
+  "findings": "Build succeeds with 0 errors and 2 warnings (NETSDK1215 about targeting .NET Standard prior to 2.0). Tests require DOTNET_ROLL_FORWARD=LatestMajor environment variable because the test project targets netcoreapp1.0 and netcoreapp2.0 but only .NET 8/9 runtimes are available. With roll-forward on netcoreapp2.0 framework, all 39 tests pass (0 failed, 0 skipped). The correct test command for this environment is: DOTNET_ROLL_FORWARD=LatestMajor dotnet test sdk/test/NetStandard/UnitTests/UnitTests.NetStandard.csproj --framework netcoreapp2.0"
+}
