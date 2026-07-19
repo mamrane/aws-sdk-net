@@ -49,7 +49,7 @@ namespace Amazon.Runtime.Internal
         string contentStreamHash;
         string httpMethod = "POST";
         bool useQueryString = false;
-        string requestName;
+        readonly string requestName;
         string canonicalResource;
         RegionEndpoint alternateRegion;        
         long originalStreamLength;
@@ -63,8 +63,8 @@ namespace Amazon.Runtime.Internal
         /// <param name="serviceName">The service name</param>
         public DefaultRequest(AmazonWebServiceRequest request, String serviceName)
         {
-            if (request == null) throw new ArgumentNullException("request");
-            if (string.IsNullOrEmpty(serviceName)) throw new ArgumentNullException("serviceName");
+            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (string.IsNullOrEmpty(serviceName)) throw new ArgumentNullException(nameof(serviceName));
 
             this.serviceName = serviceName;
             this.originalRequest = request;

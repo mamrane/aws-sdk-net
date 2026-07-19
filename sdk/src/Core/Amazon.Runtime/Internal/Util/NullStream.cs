@@ -23,7 +23,7 @@ using System.IO;
 
 namespace Amazon.Runtime.Internal.Util
 {
-    internal class NullStream : Stream
+    internal sealed class NullStream : Stream
     {
         public override bool CanRead => false;
 
