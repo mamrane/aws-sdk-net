@@ -13,7 +13,6 @@
  * permissions and limitations under the License.
  */
 using System;
-using System.Globalization;
 
 using Amazon.Runtime.Internal.Util;
 using System.Collections.Generic;
@@ -63,8 +62,8 @@ namespace Amazon.Runtime
                 logger.InfoFormat("Region {0} found using {1} setting in application configuration file.", region.SystemName, AWSConfigs.AWSRegionKey);
             }
             else
-                throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture,
-                                                    "The app.config/web.config files for the application did not contain region information"));
+                throw new InvalidOperationException(
+                                                    "The app.config/web.config files for the application did not contain region information");
         }
     }
 
@@ -86,8 +85,8 @@ namespace Amazon.Runtime
             string regionName = Environment.GetEnvironmentVariable(ENVIRONMENT_VARIABLE_REGION);
             if (string.IsNullOrEmpty(regionName))
             {
-                throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture,
-                    "The environment variable {0} was not set with AWS region data.", ENVIRONMENT_VARIABLE_REGION));
+                throw new InvalidOperationException(
+                    $"The environment variable {ENVIRONMENT_VARIABLE_REGION} was not set with AWS region data.");
             }
 
             SetRegionFromName(regionName);
@@ -113,8 +112,8 @@ namespace Amazon.Runtime
 
             if (region == null)
             {
-                throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture,
-                    "EC2 instance metadata was not available or did not contain region information.", AWSConfigs.AWSRegionKey));
+                throw new InvalidOperationException(
+                    "EC2 instance metadata was not available or did not contain region information.");
             }
 
             this.Region = region;
@@ -166,15 +165,15 @@ namespace Amazon.Runtime
                 region = profile.Region;
             }
             else
-                throw new InvalidOperationException("Unable to find a profile named '" + profileName + "' in store " + source.GetType());
+                throw new InvalidOperationException($"Unable to find a profile named '{profileName}' in store {source.GetType()}");
 
             if (region == null)
-                throw new InvalidOperationException("There is no Region set in the profile named '" + profileName + "' in store " + source.GetType());
+                throw new InvalidOperationException($"There is no Region set in the profile named '{profileName}' in store {source.GetType()}");
             else
             {
                 this.Region = region;
                 var logger = Logger.GetLogger(typeof(ProfileAWSRegion));
-                logger.InfoFormat("Region found in profile '" + profileName + "' in store " + source.GetType());
+                logger.InfoFormat("Region found in profile '{0}' in store {1}", profileName, source.GetType());
             }
         }
     }

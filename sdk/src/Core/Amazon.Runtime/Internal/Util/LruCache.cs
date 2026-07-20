@@ -61,7 +61,7 @@ namespace Amazon.Runtime.Internal.Util
         {
             if (maxEntries < 1)
             {
-                throw new ArgumentException("maxEntries must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(maxEntries), "maxEntries must be greater than zero.");
             }
 
             MaxEntries = maxEntries;
