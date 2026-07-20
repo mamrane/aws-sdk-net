@@ -13,7 +13,6 @@
  * permissions and limitations under the License.
  */
 using System;
-using System.Globalization;
 
 using Amazon.Runtime.Internal.Util;
 using System.Collections.Generic;
@@ -174,7 +173,7 @@ namespace Amazon.Runtime
             {
                 this.Region = region;
                 var logger = Logger.GetLogger(typeof(ProfileAWSRegion));
-                logger.InfoFormat($"Region found in profile '{profileName}' in store {source.GetType()}");
+                logger.InfoFormat("Region found in profile '{0}' in store {1}", profileName, source.GetType());
             }
         }
     }

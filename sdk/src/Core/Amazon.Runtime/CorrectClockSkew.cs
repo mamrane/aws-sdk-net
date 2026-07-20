@@ -71,7 +71,7 @@ namespace Amazon.Runtime
             }
         }
 
-        private static IDictionary<string, TimeSpan> clockCorrectionDictionary = new Dictionary<string, TimeSpan>();
+        private static readonly IDictionary<string, TimeSpan> clockCorrectionDictionary = new Dictionary<string, TimeSpan>();
         private static readonly ReaderWriterLockSlim clockCorrectionDictionaryLock = new ReaderWriterLockSlim();
 
         /// <summary>
