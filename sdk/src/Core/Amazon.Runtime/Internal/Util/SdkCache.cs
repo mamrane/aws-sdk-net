@@ -347,7 +347,7 @@ namespace Amazon.Runtime.Internal.Util
             set
             {
                 if (value < TimeSpan.Zero)
-                    throw new ArgumentOutOfRangeException("value");
+                    throw new ArgumentOutOfRangeException(nameof(value));
                 maximumItemLifespan = value;
             }
         }
@@ -359,7 +359,7 @@ namespace Amazon.Runtime.Internal.Util
             set
             {
                 if (value < TimeSpan.Zero)
-                    throw new ArgumentOutOfRangeException("value");
+                    throw new ArgumentOutOfRangeException(nameof(value));
                 cacheClearPeriod = value;
             }
         }
@@ -423,7 +423,7 @@ namespace Amazon.Runtime.Internal.Util
                     if (!Contents.TryGetValue(key, out item) || !IsValidItem(item))
                     {
                         if (creator == null)
-                            throw new InvalidOperationException("Unable to calculate value for key " + key);
+                            throw new InvalidOperationException($"Unable to calculate value for key {key}");
 
                         var value = creator(key);
                         isStaleItem = false;
@@ -437,7 +437,7 @@ namespace Amazon.Runtime.Internal.Util
             else
             {
                 if (creator == null)
-                    throw new InvalidOperationException("Unable to calculate value for key " + key);
+                    throw new InvalidOperationException($"Unable to calculate value for key {key}");
 
                 var value = creator(key);
                 item = new CacheItem<TValue>(value);
@@ -445,7 +445,7 @@ namespace Amazon.Runtime.Internal.Util
             }
 
             if (item == null)
-                throw new InvalidOperationException("Unable to find value for key " + key);
+                throw new InvalidOperationException($"Unable to find value for key {key}");
 
             return item.Value;
         }

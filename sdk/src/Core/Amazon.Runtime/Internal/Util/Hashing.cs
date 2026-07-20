@@ -35,7 +35,7 @@ namespace Amazon.Runtime.Internal.Util
         }
 
         /// <summary>
-        /// Combines a set of hashses.
+        /// Combines a set of hashes.
         /// </summary>
         /// <param name="hashes"></param>
         /// <returns></returns>

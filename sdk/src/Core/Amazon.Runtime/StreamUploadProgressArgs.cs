@@ -78,14 +78,7 @@ namespace Amazon.Runtime
         /// <returns></returns>
         public override string ToString()
         {
-            return String.Concat(
-                "Transfer Statistics. Percentage completed: ",
-                PercentDone,
-                ", Bytes transferred: ",
-                _transferred,
-                ", Total bytes to transfer: ",
-                _total
-                );
+            return $"Transfer Statistics. Percentage completed: {PercentDone}, Bytes transferred: {_transferred}, Total bytes to transfer: {_total}";
         }    
     }
 }
