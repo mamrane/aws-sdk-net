@@ -23,7 +23,7 @@ namespace Amazon.Runtime.Internal
     /// <summary>
     /// This class is responsible for keeping track of Retry capacity across different ServiceURLs.
     /// </summary>
-    public class CapacityManager:IDisposable
+    public class CapacityManager : IDisposable
     {
         //Dispose Method
         public void Dispose()
@@ -81,7 +81,7 @@ namespace Amazon.Runtime.Internal
         /// </summary>
         /// <param name="isRetryRequest">if this request is a retry, use a different capacity cost</param>
         /// <param name="retryCapacity">Contains the RetryCapacity object for the said ServiceURL.</param>
-        public void TryReleaseCapacity(bool isRetryRequest,RetryCapacity retryCapacity) 
+        public void TryReleaseCapacity(bool isRetryRequest, RetryCapacity retryCapacity)
         {
             if(isRetryRequest)
             {
@@ -108,9 +108,9 @@ namespace Amazon.Runtime.Internal
 
         private bool _disposed;
         //Dictionary that keeps track of the available capacity by ServiceURLs
-        private static Dictionary<string, RetryCapacity> _serviceUrlToCapacityMap = new Dictionary<string, RetryCapacity>();
+        private Dictionary<string, RetryCapacity> _serviceUrlToCapacityMap = new Dictionary<string, RetryCapacity>();
         //Read write slim lock for performing said operations on CapacityManager._serviceUrlToCapacityMap.
-        private ReaderWriterLockSlim _rwlock = new ReaderWriterLockSlim();
+        private readonly ReaderWriterLockSlim _rwlock = new ReaderWriterLockSlim();
         // This parameter sets the cost of making a retry call on a request.The default value is set at 5.
         private readonly int THROTTLE_RETRY_REQUEST_COST;
         //maximum capacity in a bucket set to 100.
