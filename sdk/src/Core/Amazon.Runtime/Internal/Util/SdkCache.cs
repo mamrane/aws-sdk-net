@@ -110,8 +110,8 @@ namespace Amazon.Runtime.Internal.Util
     /// </summary>
     public static class SdkCache
     {
-        private static object cacheLock = new object();
-        private static Cache<CacheKey, ICache> cache = new Cache<CacheKey, ICache>();
+        private static readonly object _cacheLock = new object();
+        private static readonly Cache<CacheKey, ICache> cache = new Cache<CacheKey, ICache>();
 
         /// <summary>
         /// Clear all caches
@@ -127,7 +127,7 @@ namespace Amazon.Runtime.Internal.Util
         /// <param name="cacheType"></param>
         public static void Clear(object cacheType)
         {
-            lock (cacheLock)
+            lock (_cacheLock)
             {
                 var keys = cache.Keys;
                 foreach (CacheKey key in keys)
@@ -188,7 +188,7 @@ namespace Amazon.Runtime.Internal.Util
                 key = CacheKey.Create(client, cacheIdentifier);
 
             ICache value = null;
-            lock (cacheLock)
+            lock (_cacheLock)
             {
                 value = cache.GetValue(key, k => new Cache<TKey, TValue>(keyComparer));
             }
@@ -223,7 +223,7 @@ namespace Amazon.Runtime.Internal.Util
 
             public static CacheKey Create(AmazonServiceClient client, object cacheType)
             {
-                if (client == null) throw new ArgumentNullException("client");
+                if (client == null) throw new ArgumentNullException(nameof(client));
 
                 var key = new CacheKey();
 

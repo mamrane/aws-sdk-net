@@ -18,11 +18,11 @@ namespace Amazon.Runtime.Internal
 
         }
 
-        Logger _logger = Logger.GetLogger(typeof(RuntimePipelineCustomizerRegistry));
-        ReaderWriterLockSlim _rwlock = new ReaderWriterLockSlim();
+        private readonly Logger _logger = Logger.GetLogger(typeof(RuntimePipelineCustomizerRegistry));
+        private readonly ReaderWriterLockSlim _rwlock = new ReaderWriterLockSlim();
 
         // List is used instead of a dictionary to maintain order
-        IList<IRuntimePipelineCustomizer> _customizers = new List<IRuntimePipelineCustomizer>();
+        private readonly IList<IRuntimePipelineCustomizer> _customizers = new List<IRuntimePipelineCustomizer>();
 
         /// <summary>
         /// Registers a customizer that will be applied for all service clients created. Each customizer has a unique name associated with it. If a customizer is registered more 
@@ -129,11 +129,7 @@ namespace Amazon.Runtime.Internal
         {
             if (disposing)
             {
-                if (_rwlock != null)
-                {
-                    _rwlock.Dispose();
-                    _rwlock = null;
-                }
+                _rwlock.Dispose();
             }
         }
 
