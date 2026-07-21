@@ -23,7 +23,7 @@ namespace CustomTasks
         public override bool Execute()
         {
             if (string.IsNullOrEmpty(ComponentRootPath))
-                throw new ArgumentNullException(ComponentRootPath);
+                throw new ArgumentNullException(nameof(ComponentRootPath));
 
             var directories = Directory.GetDirectories(ComponentRootPath);
             foreach (var dir in directories)

@@ -39,10 +39,10 @@ namespace CustomTasks
         {
 
             if (string.IsNullOrEmpty(UnityExe))
-                throw new ArgumentNullException("UnityExe");
+                throw new ArgumentNullException(nameof(UnityExe));
 
             if (string.IsNullOrEmpty(DeploymentPath))
-                throw new ArgumentNullException("DeploymentPath");
+                throw new ArgumentNullException(nameof(DeploymentPath));
 
             Log.LogMessage(@"Deployment path = {0}", DeploymentPath);
 
@@ -54,7 +54,7 @@ namespace CustomTasks
 
             if (!Directory.Exists(SamplesPath))
             {
-                new ArgumentException(@"Directory {0} does not exist", SamplesPath);
+                throw new DirectoryNotFoundException(string.Format(@"Directory {0} does not exist", SamplesPath));
             }
 
             string unityAssemblies = Path.Combine(DeploymentPath, "assemblies", "unity");

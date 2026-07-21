@@ -21,11 +21,11 @@ namespace CustomTasks
         public override bool Execute()
         {
             if (string.IsNullOrEmpty(Assemblies))
-                throw new ArgumentNullException("Assemblies");
+                throw new ArgumentNullException(nameof(Assemblies));
             if (string.IsNullOrEmpty(FxCopProject))
-                throw new ArgumentNullException("FxCopProject");
+                throw new ArgumentNullException(nameof(FxCopProject));
             if (string.IsNullOrEmpty(BinSuffix))
-                throw new ArgumentNullException("BinSuffix");
+                throw new ArgumentNullException(nameof(BinSuffix));
 
             Assemblies = Path.GetFullPath(Assemblies);
             Log.LogMessage("Assemblies = " + Assemblies);
