@@ -281,39 +281,41 @@ namespace CustomTasks
 
         internal static void ExecuteUnityCommand(string unityExe, string command)
         {
-            Process process = new Process();
-            process.StartInfo.FileName = unityExe;
-
-            process.StartInfo.Arguments = command;
-            process.StartInfo.RedirectStandardOutput = true;
-            process.StartInfo.RedirectStandardError = true;
-            process.StartInfo.UseShellExecute = false;
-            process.EnableRaisingEvents = true;
-            StringBuilder buffer = new StringBuilder();
-            process.OutputDataReceived += new DataReceivedEventHandler
-            (
-                delegate (object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-            process.ErrorDataReceived += new DataReceivedEventHandler
-            (
-                delegate (object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-            process.Start();
-            process.BeginOutputReadLine();
-            process.BeginErrorReadLine();
-            process.WaitForExit();
-
-            if (process.ExitCode != 0)
+            using (var process = new Process())
             {
-                throw new Exception(string.Format(@"error executing unity command {0}", command));
+                process.StartInfo.FileName = unityExe;
+
+                process.StartInfo.Arguments = command;
+                process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
+                process.StartInfo.UseShellExecute = false;
+                process.EnableRaisingEvents = true;
+                StringBuilder buffer = new StringBuilder();
+                process.OutputDataReceived += new DataReceivedEventHandler
+                (
+                    delegate (object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+                process.ErrorDataReceived += new DataReceivedEventHandler
+                (
+                    delegate (object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+                process.Start();
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
+                process.WaitForExit();
+
+                if (process.ExitCode != 0)
+                {
+                    throw new Exception(string.Format(@"error executing unity command {0}", command));
+                }
             }
         }
 
