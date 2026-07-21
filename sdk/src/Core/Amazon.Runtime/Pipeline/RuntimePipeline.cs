@@ -463,6 +463,7 @@ namespace Amazon.Runtime.Internal
                     handler = innerHandler;
                 }
 
+                _handler = null;
                 _disposed = true;
             }
         }
