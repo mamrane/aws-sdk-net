@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 using Microsoft.Build.Framework;
 
@@ -77,7 +76,7 @@ namespace CustomTasks
                 }
 
                 baseName = metadatajson.BaseName;
-            } catch {};
+            } catch (JsonException) { }
 
             if (string.IsNullOrEmpty(baseName))
             {

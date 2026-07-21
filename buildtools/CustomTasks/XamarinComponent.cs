@@ -23,7 +23,7 @@ namespace CustomTasks
         public override bool Execute()
         {
             if (string.IsNullOrEmpty(ComponentRootPath))
-                throw new ArgumentNullException(ComponentRootPath);
+                throw new ArgumentNullException(nameof(ComponentRootPath));
 
             var directories = Directory.GetDirectories(ComponentRootPath);
             foreach (var dir in directories)
@@ -75,116 +75,128 @@ namespace CustomTasks
 
         private static void CompileSample(string devenvExe, string solutionFile)
         {
-            Process process = new Process();
-            process.StartInfo.FileName = devenvExe;
-            process.StartInfo.Arguments = string.Format(@"/Rebuild Debug {0}", solutionFile);
-            process.StartInfo.RedirectStandardOutput = true;
-            process.StartInfo.UseShellExecute = false;
-            process.EnableRaisingEvents = true;
-            StringBuilder buffer = new StringBuilder();
-            process.OutputDataReceived += new DataReceivedEventHandler
-            (
-                delegate(object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-            process.ErrorDataReceived += new DataReceivedEventHandler
-            (
-                delegate(object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-            process.Start();
-            process.BeginOutputReadLine();
-            process.WaitForExit();
-
-            if (process.ExitCode != 0)
+            using (var process = new Process())
             {
-                throw new Exception(string.Format(@"error building solution {0}", solutionFile));
+                process.StartInfo.FileName = devenvExe;
+                process.StartInfo.Arguments = string.Format(@"/Rebuild Debug {0}", solutionFile);
+                process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
+                process.StartInfo.UseShellExecute = false;
+                process.EnableRaisingEvents = true;
+                StringBuilder buffer = new StringBuilder();
+                process.OutputDataReceived += new DataReceivedEventHandler
+                (
+                    delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+                process.ErrorDataReceived += new DataReceivedEventHandler
+                (
+                    delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+                process.Start();
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
+                process.WaitForExit();
+
+                if (process.ExitCode != 0)
+                {
+                    throw new Exception(string.Format(@"error building solution {0}", solutionFile));
+                }
             }
         }
 
         private static void RestoreNuget(string nugetExe, string nugetRestoreLocation, string solutionFile)
         {
             Console.WriteLine("restore location = " + nugetRestoreLocation);
-            Process process = new Process();
-            process.StartInfo.FileName = nugetExe;
-
-            process.StartInfo.Arguments = string.Format(@"restore -Source ""{0}"" {1}", nugetRestoreLocation, solutionFile);
-            process.StartInfo.RedirectStandardOutput = true;
-            process.StartInfo.UseShellExecute = false;
-            process.EnableRaisingEvents = true;
-            StringBuilder buffer = new StringBuilder();
-            process.OutputDataReceived += new DataReceivedEventHandler
-            (
-                delegate(object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-            process.ErrorDataReceived += new DataReceivedEventHandler
-            (
-                delegate(object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-            process.Start();
-            process.BeginOutputReadLine();
-            process.WaitForExit();
-
-            if (process.ExitCode != 0)
+            using (var process = new Process())
             {
-                throw new Exception(string.Format(@"error restoring nuget for {0}", solutionFile));
+                process.StartInfo.FileName = nugetExe;
+
+                process.StartInfo.Arguments = string.Format(@"restore -Source ""{0}"" {1}", nugetRestoreLocation, solutionFile);
+                process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
+                process.StartInfo.UseShellExecute = false;
+                process.EnableRaisingEvents = true;
+                StringBuilder buffer = new StringBuilder();
+                process.OutputDataReceived += new DataReceivedEventHandler
+                (
+                    delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+                process.ErrorDataReceived += new DataReceivedEventHandler
+                (
+                    delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+                process.Start();
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
+                process.WaitForExit();
+
+                if (process.ExitCode != 0)
+                {
+                    throw new Exception(string.Format(@"error restoring nuget for {0}", solutionFile));
+                }
             }
         }
 
         private static void PackageComponent(string componentExe, string componentDirectory, string componentName)
         {
             Console.WriteLine(@"component location {0}", componentExe);
-            Process process = new Process();
-            process.StartInfo.FileName = componentExe;
-            process.StartInfo.Arguments = string.Format(@"package {0}", componentDirectory);
-            process.StartInfo.RedirectStandardOutput = true;
-            process.StartInfo.UseShellExecute = false;
-            process.EnableRaisingEvents = true;
-            StringBuilder buffer = new StringBuilder();
-            process.OutputDataReceived += new DataReceivedEventHandler
-            (
-                delegate(object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-
-            process.ErrorDataReceived += new DataReceivedEventHandler
-            (
-                delegate(object sender, DataReceivedEventArgs e)
-                {
-                    Console.WriteLine(e.Data);
-                    buffer.AppendLine(e.Data);
-                }
-            );
-
-            process.Start();
-            process.BeginOutputReadLine();
-            process.WaitForExit();
-
-            if (process.ExitCode != 0)
+            using (var process = new Process())
             {
-                throw new Exception(string.Format(@"error packaging {0}", componentDirectory));
-            }
+                process.StartInfo.FileName = componentExe;
+                process.StartInfo.Arguments = string.Format(@"package {0}", componentDirectory);
+                process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
+                process.StartInfo.UseShellExecute = false;
+                process.EnableRaisingEvents = true;
+                StringBuilder buffer = new StringBuilder();
+                process.OutputDataReceived += new DataReceivedEventHandler
+                (
+                    delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
 
-            if (!CheckXamPackage(componentDirectory, componentName))
-            {
-                throw new Exception(string.Format(@"error packaging {0}", componentDirectory));
+                process.ErrorDataReceived += new DataReceivedEventHandler
+                (
+                    delegate(object sender, DataReceivedEventArgs e)
+                    {
+                        Console.WriteLine(e.Data);
+                        buffer.AppendLine(e.Data);
+                    }
+                );
+
+                process.Start();
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
+                process.WaitForExit();
+
+                if (process.ExitCode != 0)
+                {
+                    throw new Exception(string.Format(@"error packaging {0}", componentDirectory));
+                }
+
+                if (!CheckXamPackage(componentDirectory, componentName))
+                {
+                    throw new Exception(string.Format(@"error packaging {0}", componentDirectory));
+                }
             }
         }
 

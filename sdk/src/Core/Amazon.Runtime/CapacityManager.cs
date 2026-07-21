@@ -14,7 +14,6 @@
 */
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading;
 
@@ -23,7 +22,7 @@ namespace Amazon.Runtime.Internal
     /// <summary>
     /// This class is responsible for keeping track of Retry capacity across different ServiceURLs.
     /// </summary>
-    public class CapacityManager:IDisposable
+    public class CapacityManager : IDisposable
     {
         //Dispose Method
         public void Dispose()

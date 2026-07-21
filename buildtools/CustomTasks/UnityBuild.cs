@@ -23,16 +23,16 @@ namespace CustomTasks
         public override bool Execute()
         {
             if (string.IsNullOrEmpty(UnityExe))
-                throw new ArgumentNullException("UnityExe");
+                throw new ArgumentNullException(nameof(UnityExe));
 
             if (string.IsNullOrEmpty(DeploymentPath))
-                throw new ArgumentNullException("DeploymentPath");
+                throw new ArgumentNullException(nameof(DeploymentPath));
 
             if (string.IsNullOrEmpty(ProjectPath))
-                throw new ArgumentNullException("ProjectPath");
+                throw new ArgumentNullException(nameof(ProjectPath));
 
             if (string.IsNullOrEmpty(Platform))
-                throw new ArgumentNullException("Platform");
+                throw new ArgumentNullException(nameof(Platform));
 
             var buildPath = String.Format(@"{0}{1}{2}{1}{3}", DeploymentPath, Path.DirectorySeparatorChar, @"unity", @"build");
             Environment.SetEnvironmentVariable("UNITYBUILDPATH", buildPath);
