@@ -76,7 +76,7 @@ namespace CustomTasks
                 }
 
                 baseName = metadatajson.BaseName;
-            } catch (Exception) { }
+            } catch (JsonException) { }
 
             if (string.IsNullOrEmpty(baseName))
             {

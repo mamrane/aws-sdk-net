@@ -80,6 +80,7 @@ namespace CustomTasks
                 process.StartInfo.FileName = devenvExe;
                 process.StartInfo.Arguments = string.Format(@"/Rebuild Debug {0}", solutionFile);
                 process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
                 process.StartInfo.UseShellExecute = false;
                 process.EnableRaisingEvents = true;
                 StringBuilder buffer = new StringBuilder();
@@ -101,6 +102,7 @@ namespace CustomTasks
                 );
                 process.Start();
                 process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
                 process.WaitForExit();
 
                 if (process.ExitCode != 0)
@@ -119,6 +121,7 @@ namespace CustomTasks
 
                 process.StartInfo.Arguments = string.Format(@"restore -Source ""{0}"" {1}", nugetRestoreLocation, solutionFile);
                 process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
                 process.StartInfo.UseShellExecute = false;
                 process.EnableRaisingEvents = true;
                 StringBuilder buffer = new StringBuilder();
@@ -140,6 +143,7 @@ namespace CustomTasks
                 );
                 process.Start();
                 process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
                 process.WaitForExit();
 
                 if (process.ExitCode != 0)
@@ -157,6 +161,7 @@ namespace CustomTasks
                 process.StartInfo.FileName = componentExe;
                 process.StartInfo.Arguments = string.Format(@"package {0}", componentDirectory);
                 process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
                 process.StartInfo.UseShellExecute = false;
                 process.EnableRaisingEvents = true;
                 StringBuilder buffer = new StringBuilder();
@@ -180,6 +185,7 @@ namespace CustomTasks
 
                 process.Start();
                 process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
                 process.WaitForExit();
 
                 if (process.ExitCode != 0)
